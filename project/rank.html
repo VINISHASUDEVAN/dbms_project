@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Global Event Ranking</h2>
+<table>
+  <tr><th>Title</th><th>Priority</th><th>Risk</th><th>Budget</th><th>Participants</th></tr>
+  {% for e in events %}
+  <tr>
+    <td>{{ e.title }}</td>
+    <td>{{ e.priority }}</td>
+    <td>{{ e.risk_level }}</td>
+    <td>{{ e.budget }}</td>
+    <td>{{ e.participants }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

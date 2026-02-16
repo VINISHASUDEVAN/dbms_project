@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Notifications</h2>
+<ul>
+  {% for n in notes %}
+    <li class="{{ 'unread' if not n.is_read else '' }}">{{ n.timestamp }} - {{ n.message }}
+      {% if not n.is_read %}
+        <button class="mark-read" data-id="{{ n.id }}">Mark read</button>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+<script>
+document.querySelectorAll('.mark-read').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = btn.dataset.id;
+    fetch('/notifications/mark_read/'+id, {method:'POST'})
+      .then(function(r){ return r.json(); })
+      .then(function(){ location.reload(); });
+  });
+});
+</script>
+{% endblock %}

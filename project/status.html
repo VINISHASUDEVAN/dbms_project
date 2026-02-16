@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Status / Approval History</h2>
+<ul>
+  {% for u in updates %}
+  <li>{{ u.timestamp }} - {{ u.action }} - {{ u.remarks }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

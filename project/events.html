@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Events</h2>
+<a href="#create">Create New Event</a>
+<table>
+  <tr><th>Title</th><th>Type</th><th>Date</th><th>Location</th><th>Status</th><th>Priority</th><th>Risk</th><th>Duration</th></tr>
+  {% for e in events %}
+  <tr class="status-{{ e.status|lower }}">
+    <td>{{ e.title }}</td>
+    <td>{{ e.event_type }}</td>
+    <td>{{ e.date }}</td>
+    <td>{{ e.location }}</td>
+    <td>{{ e.status }}</td>
+    <td>{{ e.priority }}</td>
+    <td>{{ e.risk_level }}</td>
+    <td>{{ e.duration }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<h3 id="create">Create Event</h3>
+<form method="post" action="{{ url_for('user_create_event') }}">
+  <label>Title: <input name="title"></label><br>
+  <label>Type: <input name="event_type"></label><br>
+  <label>Date: <input name="date" placeholder="YYYY-MM-DD"></label><br>
+  <label>Location: <input name="location"></label><br>
+  <label>Budget: <input name="budget" type="number"></label><br>
+  <label>Participants: <input name="participants" type="number"></label><br>
+  <button type="submit">Create</button>
+</form>
+{% endblock %}

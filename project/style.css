@@ -1,0 +1,8 @@
+body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+nav{background:#eee;padding:8px}
+.flashes{color:green}
+.unread{font-weight:bold}
+.status-pending{background:orange}
+.status-approved{background:lightgreen}
+.status-cancelled{background:lightcoral}
+.tabs button{margin-right:8px}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hamburger">☰</div>
+<h2>User Dashboard</h2>
+<div class="menu">
+  <a href="{{ url_for('user_profile') }}">Profile</a> |
+  <a href="{{ url_for('user_event_login') }}">My Events</a> |
+  <a href="{{ url_for('user_rank') }}">Rank</a> |
+  <a href="{{ url_for('notifications') }}">Notifications ({{ unread }})</a>
+</div>
+<p>Welcome, {{ user.name or user.username }}</p>
+{% endblock %}

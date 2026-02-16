@@ -1,0 +1,48 @@
+<h3>Event Entry / Verification</h3>
+<label>Event ID: <input id="event_id"></label>
+<button onclick="verify()">Verify</button>
+<button onclick="startVoice()">🎤 Voice</button>
+<div id="verified"></div>
+<div id="approval" style="display:none;">
+  <h4>Approve / Update</h4>
+  <label>Status: <input id="status"></label><br>
+  <label>Priority: <select id="priority"><option>Low</option><option>Medium</option><option>High</option></select></label><br>
+  <label>Risk: <select id="risk"><option>Low</option><option>Medium</option><option>High</option></select></label><br>
+  <label>Remarks: <input id="remarks"></label><br>
+  <label>Publish: <input type="checkbox" id="publish"></label><br>
+  <button onclick="submitUpdate()">Submit</button>
+</div>
+<script>
+let recognition;
+function verify(){
+  const eid = document.getElementById('event_id').value;
+  fetch('/admin/verify_event', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'event_id='+encodeURIComponent(eid)})
+  .then(r=>r.json()).then(d=>{
+    if(d.error) { document.getElementById('verified').innerText = d.error; return }
+    document.getElementById('verified').innerText = JSON.stringify(d);
+    document.getElementById('approval').style.display='block';
+  })
+}
+function submitUpdate(){
+  const eid = document.getElementById('event_id').value;
+  const data = new URLSearchParams();
+  data.append('event_id', eid);
+  data.append('status', document.getElementById('status').value);
+  data.append('priority', document.getElementById('priority').value);
+  data.append('risk', document.getElementById('risk').value);
+  data.append('remarks', document.getElementById('remarks').value);
+  data.append('publish', document.getElementById('publish').checked);
+  fetch('/admin/update_event', {method:'POST', body:data}).then(r=>r.json()).then(()=> alert('Updated'))
+}
+function startVoice(){
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ alert('Voice not supported') ; return }
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.onresult = function(e){
+    const text = e.results[0][0].transcript;
+    document.getElementById('remarks').value = text;
+  }
+  recognition.start();
+}
+</script>
